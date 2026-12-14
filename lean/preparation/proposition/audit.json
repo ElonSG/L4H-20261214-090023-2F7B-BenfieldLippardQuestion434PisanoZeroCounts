@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K=0 时为 0、1 交替序列。负偶数直接由整数递推覆盖。",
+      "clause": "recurrence",
+      "conclusion": "Lean 的两个初值和递推分支与冻结题面逐项对应。",
+      "definitions": "初值为 0、1。n+2 项为 K 乘 n+1 项再加 n 项，与论文的后移两位写法相同。",
+      "dependencies": "只用整数算术和自然数下标。",
+      "hypotheses": "递推本身无需模数假设。系数嵌入整数，允许负数及零。",
+      "nonvacuity": "取 K=2 时前三项为 0、1、2。",
+      "quantifiers": "K 为整数，递推的下标为自然数。目标另约束 K 为偶数。",
+      "scope_and_credit": "Benfield 与 Lippard 第 5 页第 4 节给出 K-Fibonacci 递推。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时 1 mod 1=0，故首次正返回下标为 1。",
+      "clause": "period",
+      "conclusion": "有限可逆状态的初始点必有正返回下标，sInf 因而给出首次正返回。",
+      "definitions": "返回条件为相邻两项的余数等于 (0, 1 mod d)。",
+      "dependencies": "整数取模及自然数最小元。周期返回对应 A 的幂为单位矩阵，其中 A=[[K,1],[1,0]]。",
+      "hypotheses": "d>0 保证余数状态有限。状态转移 (x,y) ↦ (y,x+Ky) 的逆为 (x,y) ↦ (y−Kx,x)。",
+      "nonvacuity": "K=2、d=8 时首次正返回下标为 8。",
+      "quantifiers": "对整数 K 和正自然数模数 d，最小值取自自然数中的正下标。",
+      "scope_and_credit": "论文第 5 页的 π_K 记号和第 6 页命题 4.8 的返回条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时秩为 1。偶 K 的奇数下标项为奇数，故任何偶模数的秩为偶数。",
+      "clause": "rank",
+      "conclusion": "sInf 给出出现秩 α_K(d)。模 d 的零项下标是这个秩的倍数。",
+      "definitions": "以整数余数为零编码 d 整除该项，并显式排除初始下标 0。",
+      "dependencies": "A 的 n 次幂模 d 为标量矩阵当且仅当第 n 项为零。标量幂的指数为一个子群。",
+      "hypotheses": "周期的正返回下标也是一个正零项下标，故最小元存在。",
+      "nonvacuity": "K=2、d=12 时出现秩为 4。",
+      "quantifiers": "对整数 K 与正自然数模数 d，取最小正自然数下标。",
+      "scope_and_credit": "论文第 5 页的 α_K 记号及第 6 页对初始零项的排除。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时仅统计下标 0，计数为 1。",
+      "clause": "zero-count",
+      "conclusion": "计数正好为 π/α。包含起始零项并排除下一周期的起点。",
+      "definitions": "Finset.range π 的下标为 0 到 π−1，筛选余数为零的项后取基数。",
+      "dependencies": "第 5 页归功于 Renault 的定理 4.2 给出 π=αω。标量矩阵的阶也给出同一商。",
+      "hypotheses": "周期是正数，且是秩的倍数。零项下标恰为秩的倍数。",
+      "nonvacuity": "K=2、d=12 时下标 0、4 为一个周期内的两个零项。",
+      "quantifiers": "对整数 K 与正自然数模数 d，计数下标为自然数。",
+      "scope_and_credit": "定义采用论文的 ω_K 记号及第 6 页命题 4.8 所用的周期约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "容许 e=2、u=1、K=0 和负偶整数。",
+      "clause": "domain",
+      "conclusion": "每个正的 4 的倍数都唯一对应此分解，目标也只产生此类模数。",
+      "definitions": "m=2^e u，u 为奇数部分。",
+      "dependencies": "正整数的 2 进分解。Odd u 给出 gcd(2^e,u)=1。",
+      "hypotheses": "Even K、2≤e、Odd u。Odd u 蕴含 u≥1，因而 m>0，且 4∣m。",
+      "nonvacuity": "K=2、e=2、u=3 给出 m=12。",
+      "quantifiers": "K:ℤ，e,u:ℕ，三者全称量化。m 由 e,u 唯一确定。",
+      "scope_and_credit": "第 14 页问题 4.34 规定偶 K 与 4∣m。正模数约定见第 5 页。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "u=1 时零项数为 1，周期被 4 整除与否仅取决于 2^e 是否整除 K。",
+      "clause": "unit-odd-part",
+      "conclusion": "π_K(1)=α_K(1)=1，故两者的 2 进赋值均为 0。",
+      "definitions": "模 1 的初始状态是 (0,0)。周期条件右端是 1 % d，秩条件要求正下标的余数为零。",
+      "dependencies": "可直接从定义验证。最小公倍数中，模 1 的周期与秩都给出单位元 1。",
+      "hypotheses": "模 1 时每个余数均为 0，周期和秩的最小正候选都是 1。",
+      "nonvacuity": "K=4、m=4 时周期、秩、零项数分别为 2、2、1。",
+      "quantifiers": "对任意整数 K，令 d=u=1。目标中的 Odd u 接纳此取值。",
+      "scope_and_credit": "这是冻结题面显式列出的边界约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 K≠0 且 s=v₂(|K|)，则 c=1+max(0,e−s)。K=0 时 g=2^e，c=1。",
+      "clause": "two-adic-threshold",
+      "conclusion": "c=e+1−v₂(g) 是模 2^e 的周期及秩的共同 2 进赋值。",
+      "definitions": "K.natAbs=|K|。g=Nat.gcd (2^e) K.natAbs 是正的 2 的幂，padicValNat 2 g 是通常的 v₂(g)。",
+      "dependencies": "论文第 11 页定理 4.28、第 12 页表 6，以及可直接覆盖负 K 和 K=0 的矩阵递推。",
+      "hypotheses": "1≤v₂(g)≤e，故自然数减法在此为普通减法，且 1≤c≤e。",
+      "nonvacuity": "K=2、e=2 给出 c=2，K=4、e=2 给出 c=1。",
+      "quantifiers": "对所有偶整数 K、e≥2 和奇自然数 u 定义 c。",
+      "scope_and_credit": "模 2 的幂的公式归 Benfield 与 Lippard。这里的 c 用正的最大公因数表示，覆盖整个冻结域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=2、u=1 时同样适用。K=0 时秩为 2。",
+      "clause": "even-rank",
+      "conclusion": "秩恒偶，原问第一部分的秩整除条件在整个冻结域成立。",
+      "definitions": "自然数整除 2∣question434Rank K m 表示秩为偶数。",
+      "dependencies": "可用模 2 递推，也可用 α_K(m)=lcm(2^c,α_K(u)) 及 c≥1。",
+      "hypotheses": "K 为偶数，故 F_{K,n}≡n (mod 2)。m 为偶数，任何模 m 零项的下标必为偶数。",
+      "nonvacuity": "例如 K=2、m=8 的秩为 8。",
+      "quantifiers": "对冻结域内每个 K,e,u，m=2^e u。",
+      "scope_and_credit": "以一条可证结论兑现第 14 页原问的秩条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "u=1 时 a=b=0。u>1 时局部零项数为 1 则 a=b。局部零项数为 2 则 b=a+1，阈值化为 b>c。局部零项数为 4 则奇数模数上的秩为奇数，故 a=0、b=2，阈值化为 c=1。任何 b=max(c,a) 都给出 1。",
+      "clause": "zero-count-classification",
+      "conclusion": "秩恒偶，故 A^α=βI 模 m 的行列式给出 β²=1，零项数为 1 或 2。v₂(ω)=max(c,b)−max(c,a)。差为 1 等价于 b>max(c,a)，其余情形差为 0。值为 2 时也有 4∣π_K(m)，故足以回答原问第一部分并列出另一可能值。",
+      "definitions": "a=v₂(α_K(u))，b=v₂(π_K(u))。Lean 的 if 采用同一个严格比较 max(c,a)<b。",
+      "dependencies": "Renault 的定理 4.2、4.3 及 4.19，Benfield 与 Lippard 的定理 4.28。第 13 页定理 4.31 明列偶模数无四零，行列式对冻结域也直接给出此结论。奇模数的局部三种情况由 β²=(−1)^α 验证。",
+      "hypotheses": "u 为正奇数并与 2^e 互素。周期和秩均为正。由最小公倍数律得全模数的秩和周期赋值分别为 max(c,a) 和 max(c,b)。",
+      "nonvacuity": "K=2、m=12 给出 (π,α,ω)=(8,4,2)。原文 K=2、m=8 给出 (8,8,1)，两者均满足原问的两项整除条件。K=2、m=20 的 u=5、a=0、b=c=2，给出严格阈值的等号侧。",
+      "quantifiers": "对每个符合条件的 K,e,u 给出一个确定的零项数。",
+      "scope_and_credit": "这是对第 14 页原问的显式分类。该页提出问题并给反例，赋值公式由此前结果推得。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=0 时 m≥4 的周期为 2，u 的周期为 1 或 2。u=1 时第二条件自动成立。",
+      "clause": "one-zero-and-period",
+      "conclusion": "4∤π_K(m) 等价于 max(c,b)<2，也就是 c=1 且 b≤1。此时 max(c,a)=1，零项数自动为 1。由最大公因数的赋值，c=1 等价于 2^e∣K，b≤1 等价于 4∤π_K(u)。",
+      "definitions": "Lean 合取左侧的 ω_K(m)=1 和 4∤π_K(m)，右侧以整数整除表达 2^e∣K，并要求 4∤π_K(u)。",
+      "dependencies": "周期最小公倍数律、模 2 的幂的公式、秩整除周期和零项分类。4∤m 的定理 4.29 无法直接用于全模数。",
+      "hypotheses": "周期和秩为正，c≥1，且 a≤b 来自 α_K(u)∣π_K(u)。周期的赋值为 max(c,b)。",
+      "nonvacuity": "K=4、m=4 的 (π,α,ω)=(2,2,1)。K=2、m=8 有一个零项但周期为 8。K=8、m=20 时 4∣K 而 π_K(5)=12，显示奇因子的周期条件有独立约束。",
+      "quantifiers": "对每个符合冻结域的 K,e,u 证明双向条件。",
+      "scope_and_credit": "这是对第 14 页第二问的充分必要条件，论文紧邻题面的反例排除无条件推论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "483aaf502943c1da0b6d231231651a25828e680c3d8d0cb34488dfb7575ba8b6",
+  "repository": "lean4human/L4H-20261214-090023-2F7B-BenfieldLippardQuestion434PisanoZeroCounts",
+  "reviewer_operation": "site-review-Z9QURToHkHh7k22lJq_HJFo2BOP8UzNKVUdOqNEc_EQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "PDF 第 14 页（第 4.2 节，固定纸本文本 paper.txt 第 669–675 行）给出两条正待分类的蕴含及 K=2、m=8 的共用反例。冻结 README 第 5–17、21、25 行与登记英文逐字一致。登记中文保留各量词、整除方向、定义、下标范围、严格小于、两分支和双向条件。两种语言的行内和独立公式标记均成对，中文用文字把分别标记的 m 和 2^e u 连成等式，同时翻译分段标签。论文本身给出问题，显式阈值和合取等价由冻结稿提出作为待证结论。\n\n对任意正模数，以 A=[[K,1],[1,0]] 表示递推。det A=−1，故模 d 的矩阵群有限且 A 可逆。A^n 的非对角元为 F_{K,n}，两对角元之差为 K F_{K,n}。于是零项下标由 A^n 为标量矩阵刻画，返回下标由 A^n 为单位矩阵刻画。这两类指数各为其最小正生成元的倍数，因而有 π=αω，且两种生成元对互素模因子取最小公倍数。模 1 直接得到 π=α=1。这也独立验证了所用的 Renault 定理 4.2、4.3、4.19 的相关特例。\n\n模 2 的幂的公式可从 A²=I+KA 核实。K≠0 时取 s=v₂(|K|)≥1，写 A^(2^(j+1))=I+2^(s+j)B_j。B_0=(K/2^s)A 模 2 为交换矩阵。平方得 B_(j+1)=B_j+2^(s+j−1)B_j²。仅在 s=1、j=0 时加项模 2 可能非零，此时为单位矩阵，故非对角元始终为奇数。取奇数倍指数时按二项式展开，模 2^(s+j+1) 的首项仍有相同的非对角奇性。于是对 n=2^(j+1)t、t 为奇数，矩阵差 A^n−I 的各项均被 2^(s+j) 整除，且非对角元的赋值恰为 s+j。奇数指数时 A^n 模 2 为交换矩阵。故模 2^e 的首次正零项及首次正返回均在 2^(1+max(0,e−s))=2^c。K=0 时直接从交替序列得二者均为 2=2^c。\n\n由于 u 是正奇数，m 是两个互素因子的最小公倍数。设 a、b 为奇数部分的秩和周期赋值，则 a≤b，且全模数两赋值为 max(c,a) 与 max(c,b)。前者至少为 1，标量的行列式为 1，故 ω 只取 1 或 2，并由赋值差严格判定。取值为 2 时 b≥2，两条整除前提均成立。原问另一个可取值由 (K,m)=(2,8) 见证，(2,12) 见证取值为 2。周期不被四整除等价于 c=1 且 b≤1，此时两个最大值均为 1，零项数为 1。c=1 等价于 2^e∣K。因此两问均有完整的数学推导，对正模数的 sInf 存在性、赋值正性及 K 为零及负偶数的边界均有交代。\n\n纸本出处逐项核对为第 5 页递推与定理 4.2、4.3，第 6 页命题 4.8，第 7 页定理 4.19，第 11 页定理 4.28 与第 12 页表 6，第 13 页定理 4.31 的偶模数附句。第 12 页定理 4.29 要求 m>1 且 4∤m，其范围排除冻结目标的全模数。定理 4.19 归引 Renault 2013 年论文的定理 1，固定纸本参考文献 [14] 核实了书目信息。已有完整形式证据是相邻的 4.32（档案 upstream.lean 第 309–315 行），依赖一侧 ω=1、另一侧 ω∈{2,4}，结论仅判定组合模数的 ω=1。把 2^e 和 u 代入时，在后侧局部假设成立的子域归结为 b≤c，与本分类的对应子域一致。它没有 ω_K(u)=1 的分支和第二问的双向周期判据。本审查为冻结内容的静态对应及数学复核。",
+  "source_digest": "cc701d7aae6049d122dae0ec2b586f92f6416b2b27d312844998cc1d9c0a77b8",
+  "target_id": "proposition"
+}
