@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "de9ce490a0f099729ca08e4b2e0bc0490409816ce47a170feaa0a861aaa5cfcf",
-      "source": {
-        "revision": "f0698f4fee09b419ad820e9898914ae4c9b7f1ba",
-        "path": "README.md",
-        "sha256": "cc701d7aae6049d122dae0ec2b586f92f6416b2b27d312844998cc1d9c0a77b8",
-        "authors": [
-          "Brennan Benfield",
-          "Oliver Lippard"
-        ],
-        "locator": "arXiv:2407.20048v2, Section 4.2, printed page 14, Question 4.34. Definitions and the period-rank-order identity appear in Section 4, pages 5–6.",
-        "prior_credit": "Benfield and Lippard pose Question 4.34 on page 14 and give a counterexample to both unrestricted implications. The frozen classification follows by applying Renault’s period and rank laws from Theorems 4.2 and 4.19 to the power-of-two part and the odd part, substituting the pure power-of-two formula from Theorem 4.28, and using Theorem 4.31’s exclusion of four zeros at even moduli. The exact valuation comparison and the joint order-one and period-divisibility criterion are derived here from those results."
-      },
       "reading": {
         "en": {
           "statement": "Let $F_{K,0}=0$, $F_{K,1}=1$, and $F_{K,n+2}=K F_{K,n+1}+F_{K,n}$. At a positive modulus $d$, $\\pi_K(d)$ is the least positive return time of the residue pair $(0,1)$, $\\alpha_K(d)$ is the least positive index at which the term is zero modulo $d$, and $\\omega_K(d)$ counts zero terms at indices $0\\le n<\\pi_K(d)$.\n\nQuestion 4.34 asks, for even $K$ and $4\\mid m$, when $4\\mid\\pi_K(m)$ and $2\\mid\\alpha_K(m)$ give $\\omega_K(m)=2$, what other zero counts occur under these conditions, and when $\\omega_K(m)=1$ gives $4\\nmid\\pi_K(m)$.\n\nWrite $m=2^e u$ with $u$ odd and set $c=e+1-v_2(\\gcd(2^e,|K|))$, where $v_2$ is the exponent of $2$ in a positive integer. Establish that $2\\mid\\alpha_K(m)$ and that the exact classification is\n$$\n\\omega_K(m)=\n\\begin{cases}\n2 & \\text{if } \\max\\{c,v_2(\\alpha_K(u))\\}<v_2(\\pi_K(u)),\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$\nAlso establish that $\\omega_K(m)=1$ and $4\\nmid\\pi_K(m)$ hold together exactly when $2^e\\mid K$ and $4\\nmid\\pi_K(u)$.",
@@ -36,7 +23,44 @@
           "title": "Benfield 与 Lippard 关于皮萨诺周期零项个数的问题 4.34",
           "value": "对每个为四的正倍数的模数，精确判定皮萨诺周期内的零项个数，并判定只有一个零项时周期长何时不被四整除。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "u=1 给出局部秩和周期均为 1。K=0 给出 c=1 与全模数周期和秩均为 2。负偶 K 由同一整数矩阵递推覆盖。b=max(c,a) 归入零项数 1。",
+        "correspondence": {
+          "conclusion": "第 29–34 行依次给出秩恒偶、零项严格阈值的分段等式、一个零项且周期不被四整除的充要条件。",
+          "correspondence": "冻结英文原字节、登记中英文数学语义和 Lean 冻结声明真实对应。全域分类覆盖原问的两个条件化子问题。阈值等号归入一个零项。",
+          "definitions": "冻结 Target 第 4–21 行落实递推、首次正返回、首次正零项和半开周期计数。第 27–28 行落实分解和正最大公因数的 2 进阈值。",
+          "hypotheses": "第 26–27 行的 Even K、2≤e、Odd u 与偶整数 K 及正模数 4∣m 等价。原问第一部分的 2∣α 由目标直接给出，取值为 2 则必有 4∣π。第二部分的 ω=1 保留在合取中。",
+          "reviewer": "site-review-Z9QURToHkHh7k22lJq_HJFo2BOP8UzNKVUdOqNEc_EQ",
+          "scope": "问题 4.34 的求解表述。论文相邻问题 4.32 只覆盖指定两局部零项数下的组合模数判别。定理 4.29 的全模数条件 4∤m 不在当前冻结域。",
+          "source_statement": "arXiv:2407.20048v2，第 4.2 节印刷页第 14 页，问题 4.34 及前一段反例。冻结第 7 行和登记中英文转述两问。"
+        },
+        "dependencies": "冻结 Lean 仅导入 Mathlib。数学推导使用有限可逆递推、最小公倍数律、模 2 的幂的公式和行列式。核对用固定 PDF 与文本、登记中英文、候选和 4.32 档案。已有 4.32 证明无需作为 4.34 推导的前提。",
+        "domains": "K 为任意偶整数。e 为至少 2 的自然数，u 为正奇自然数，m 为唯一相应的正 4 的倍数。定义中所有参与赋值的秩、周期和最大公因数都为正。",
+        "evidence": {
+          "audit_sha256": "5dd41b03e368510c4faad3667064888acf78d0de9f8ba87449ea410798fd76d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "483aaf502943c1da0b6d231231651a25828e680c3d8d0cb34488dfb7575ba8b6"
+        },
+        "nonvacuity": "K=2、m=12 和 K=2、m=8 分别给出两个与一个零项，且均满足 4∣π、2∣α。K=4、m=4 使最后充要条件两侧均成立。",
+        "preparer": "site-publication-f0698f4fee09b419ad820e9898914ae4c9b7f1ba",
+        "reviewer": "site-review-Z9QURToHkHh7k22lJq_HJFo2BOP8UzNKVUdOqNEc_EQ",
+        "source_sha256": "cc701d7aae6049d122dae0ec2b586f92f6416b2b27d312844998cc1d9c0a77b8",
+        "target_digest": "de9ce490a0f099729ca08e4b2e0bc0490409816ce47a170feaa0a861aaa5cfcf"
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "arXiv:2407.20048v2, Section 4.2, printed page 14, Question 4.34. Definitions and the period-rank-order identity appear in Section 4, pages 5–6.",
+        "path": "README.md",
+        "prior_credit": "Benfield and Lippard pose Question 4.34 on page 14 and give a counterexample to both unrestricted implications. The frozen classification follows by applying Renault’s period and rank laws from Theorems 4.2 and 4.19 to the power-of-two part and the odd part, substituting the pure power-of-two formula from Theorem 4.28, and using Theorem 4.31’s exclusion of four zeros at even moduli. The exact valuation comparison and the joint order-one and period-divisibility criterion are derived here from those results.",
+        "revision": "f0698f4fee09b419ad820e9898914ae4c9b7f1ba",
+        "sha256": "cc701d7aae6049d122dae0ec2b586f92f6416b2b27d312844998cc1d9c0a77b8"
+      },
+      "state": "ready",
+      "target_digest": "de9ce490a0f099729ca08e4b2e0bc0490409816ce47a170feaa0a861aaa5cfcf"
     }
   }
 }
